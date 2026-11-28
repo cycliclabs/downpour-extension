@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Downpour Screen Time",
+  "version": "1.2.0",
+  "minimum_chrome_version": "102",
+  "description": "Tracks how long you actively spend on each website and shows it live in Downpour. Only hostnames and times are stored, on this device.",
+  "permissions": ["storage", "idle", "activeTab"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_title": "Downpour Screen Time",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
