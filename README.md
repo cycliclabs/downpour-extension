@@ -1,18 +1,6 @@
-# Downpour Screen Time (Chrome / Edge / Brave)
+# Downpour Screen Time (v1.2)
 
-Install / update
-1. Open chrome://extensions and turn on "Developer mode".
-2. "Load unpacked" and pick this folder (when updating: replace the files, then press the reload icon on the extension).
-3. Open your Downpour page, click the extension icon, press "Connect this page as Downpour" (only needed once).
-4. Reload tabs that were already open so the extension can see them.
-
-What counts as time on a site
-- The tab is visible (not a background tab, not a minimised or covered window), AND
-- a video you can see is playing (or audio is audible), OR you are in the window and
-  moved the mouse, scrolled, typed or touched it within the last 30 seconds.
-- Nothing counts while the screen is locked, or while tracking is paused (popup switch).
-- The Downpour page itself is not counted.
-
-Privacy
-Only hostnames and durations are stored (in hourly buckets), in this browser. Data is sent only to the
-origins you connect from the popup, and only to that page via postMessage. Nothing leaves your device.
+- **Overview** tab: sign in with your Downpour email and password to flip through cards (Today, Tasks, Rewards, Leaderboard).
+- **Tracker** tab: active time per site today, plus Connect/Disconnect for your Downpour page.
+- Install: keep your existing `icons/` folder (16/32/48/128.png) next to these files, then load the folder via chrome://extensions → Load unpacked (or Reload).
+- The sign-in session is stored only in this extension's local storage; it talks directly to your Downpour Supabase project (see `host_permissions`).

@@ -6,27 +6,80 @@
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <header>
+  <header class="upper-bar">
     <h1>downpour</h1>
-    <label class="switch" title="Pause tracking">
+    <label class="ui-control switch" title="Pause tracking">
       <input type="checkbox" id="tracking" checked>
       <span id="trackingLabel">Tracking</span>
     </label>
   </header>
 
-  <section>
-    <div class="label">Active time today</div>
-    <div class="total" id="total">0m</div>
-    <div id="sites"></div>
-  </section>
+  <nav class="page-selector" aria-label="Popup page">
+    <button class="page-nav-button is-active" type="button" data-page="overview" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>
+      <span>Overview</span>
+    </button>
+    <button class="page-nav-button" type="button" data-page="tracker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg>
+      <span>Tracker</span>
+    </button>
+  </nav>
 
-  <section>
-    <div class="label">Connect to Downpour</div>
-    <div id="connections"></div>
-    <button id="connect" type="button" hidden>Connect this page as Downpour</button>
-    <p class="note" id="connectNote"></p>
-  </section>
+  <!-- Overview: login, then cards you flip through side by side -->
+  <main class="page" data-page-view="overview">
+    <section id="loginView" class="panel" hidden>
+      <h2 class="panel-title">Sign in to Downpour</h2>
+      <p class="settings-note">Use your Downpour account to see your day at a glance.</p>
+      <form id="loginForm" class="account-form">
+        <input class="ui-field" type="email" id="loginEmail" placeholder="Email" autocomplete="email" aria-label="Email" required>
+        <input class="ui-field" type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" aria-label="Password" required>
+        <button class="ui-control" id="loginSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="settings-note" id="loginStatus" aria-live="polite"></p>
+      <p class="settings-note">No account yet? Create one in Downpour under Settings &rarr; Account.</p>
+    </section>
 
+    <section id="cardsView" hidden>
+      <div class="cards-bar">
+        <button class="ui-button" id="prevCard" type="button" aria-label="Previous card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="cards-title">
+          <b id="cardTitle">Today</b>
+          <span class="dots" id="cardDots" role="tablist" aria-label="Cards"></span>
+        </div>
+        <button class="ui-button" id="nextCard" type="button" aria-label="Next card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+      <div class="carousel" id="carousel" tabindex="0" aria-label="Downpour overview cards">
+        <div class="cards-track" id="cardsTrack"></div>
+      </div>
+      <div class="account-row">
+        <span class="settings-note" id="accountWho"></span>
+        <button class="ui-control" id="refreshData" type="button">Refresh</button>
+        <button class="ui-control" id="signOut" type="button">Sign out</button>
+      </div>
+      <p class="settings-note" id="syncNote" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- Tracker: the original screen time view -->
+  <main class="page" data-page-view="tracker" hidden>
+    <section class="panel">
+      <div class="label">Active time today</div>
+      <div class="total" id="total">0m</div>
+      <div id="sites"></div>
+    </section>
+    <section class="panel">
+      <div class="label">Connect to Downpour</div>
+      <div id="connections"></div>
+      <button class="ui-control" id="connect" type="button" hidden>Connect this page as Downpour</button>
+      <p class="settings-note" id="connectNote"></p>
+    </section>
+  </main>
+
+  <script src="api.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
