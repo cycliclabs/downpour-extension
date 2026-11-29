@@ -1,0 +1,22 @@
+:root { --text: #f7f9fb; --muted: rgba(255, 255, 255, .7); --line: rgba(255, 255, 255, .15); --rain: #7dd3fc; --accent: #00ff84; }
+* { box-sizing: border-box; }
+body { width: 320px; margin: 0; padding: 14px; background: radial-gradient(circle at top, #1a1d22, #0b0c0f); color: var(--text); font: 13px/1.4 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+h1 { margin: 0; font-size: 20px; letter-spacing: -.5px; }
+.switch { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; user-select: none; }
+.switch input { margin: 0; accent-color: var(--accent); cursor: pointer; }
+section { padding: 12px 0; border-top: 1px solid var(--line); }
+.label { color: var(--muted); font-size: 11px; }
+.total { margin: 2px 0 8px; font-size: 26px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.row { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.row span:last-child { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.row span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track { height: 6px; margin-top: 4px; border-radius: 999px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.track i { display: block; height: 100%; border-radius: 999px; background: var(--rain); }
+button { margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .08); color: var(--text); font: inherit; font-weight: 500; cursor: pointer; }
+button:hover { border-color: rgba(255, 255, 255, .5); }
+button[hidden] { display: none; }
+.conn { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; }
+.conn span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conn button { margin: 0; padding: 2px 8px; font-size: 11px; }
+.note { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
